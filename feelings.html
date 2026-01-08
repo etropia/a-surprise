@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Feelings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    height:100vh;
+    background:#fff0f6;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.heart {
+    position:absolute;
+    top:-20px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+.container {
+    background:white;
+    padding:40px;
+    width:90%;
+    max-width:520px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    z-index:2;
+}
+
+.title {
+    font-family:'Pacifico', cursive;
+    font-size:2.4rem;
+    color:#ff5fa2;
+    margin-bottom:20px;
+}
+
+.text {
+    font-size:1.05rem;
+    line-height:1.6;
+    color:#444;
+    margin-bottom:30px;
+}
+
+.buttons {
+    position:relative;
+    height:80px;
+}
+
+button {
+    padding:14px 40px;
+    font-size:1.1rem;
+    border:none;
+    border-radius:999px;
+    cursor:pointer;
+}
+
+#yesBtn {
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    background:linear-gradient(180deg,#4caf50,#2e7d32);
+    color:white;
+}
+
+#noBtn {
+    position:fixed;
+    background:linear-gradient(180deg,#ff4d4d,#c62828);
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="title">I’m Sorry Janudii 🥺</div>
+
+    <div class="text">
+       Hey babe...<br><br>
+        You mean everything to me, you forever did but jo kaam mene kiya h ik me maffi ke layak nhi hu but i am genuinely
+sorry i really am. Like me itna jyada regret karta hu har roz apne is action ko ki bas pucha mat me raat ko sone ke sivaye sirf ye sochta rehta hu ki 
+aapne like mere liye itna kuch kiya and aap muj se itna pyar karte the infact karte ho and mene esi gandi harkat ki and agar kabhi possible hota na ki me past me kuch chiz change kar pata tho vo chiz yehi hoti aur me kuch bhi itna regret nhi karta. I am really sorry swati and i promise to never ever repeat it again in future. Me apne aap ko ab kisi aur ke sath imagine tak nhi kar skta kyuki muje aapke alawa koi aur dikhta hi nhi and me jab bhi pray karta hu tho me sirf ek hi chiz mangta hu ki please god bas muje ek baar swati maaf karde kyuki isse badi chiz mere liye is waqt kuch ho hi nhi skti, infact kbhi bhi aapse jyada important mere liye life me koi nhi h not even my parents. I love you so much.. i forever will.<br><br>
+        Will you forgive me? 💖
+    </div>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💕</button>
+        <button id="noBtn">NO 😠</button>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Hearts */
+["💖","💕","💗","💘"].forEach(()=>{});
+for(let i=0;i<30;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent=["💖","💕","💗","💘"][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=16+Math.random()*18+"px";
+    h.style.animationDuration=4+Math.random()*4+"s";
+    document.body.appendChild(h);
+}
+
+/* No button run */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.left=Math.random()*80+"vw";
+    noBtn.style.top=Math.random()*80+"vh";
+});
+
+/* Yes */
+document.getElementById("yesBtn").onclick=()=>{
+    window.location.href="love.html";
+};
+
+/* Music */
+const music=document.getElementById("bgMusic");
+document.addEventListener("click",()=>{
+    if(music.paused){
+        music.volume=0.4;
+        music.play();
+        localStorage.setItem("music","on");
+    }
+});
+if(localStorage.getItem("music")==="on"){
+    music.volume=0.4;
+    music.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>

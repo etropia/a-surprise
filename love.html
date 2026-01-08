@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YAY 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    height:100vh;
+    background:linear-gradient(180deg,#c9f7d4,#e9fff0);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.heart {
+    position:absolute;
+    bottom:-20px;
+    animation:float linear infinite;
+}
+
+@keyframes float {
+    to { transform:translateY(-110vh); }
+}
+
+.container {
+    text-align:center;
+    z-index:2;
+}
+
+.message {
+    font-family:'Pacifico', cursive;
+    font-size:2.4rem;
+    color:#2e7d32;
+    margin-bottom:40px;
+}
+
+/* Panda */
+.panda {
+    width:200px;
+    margin:auto;
+}
+
+.head {
+    width:200px;
+    height:180px;
+    background:white;
+    border-radius:50%;
+    position:relative;
+}
+
+.ear {
+    width:50px;
+    height:50px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:-20px;
+}
+.ear.left{left:10px;}
+.ear.right{right:10px;}
+
+.eye {
+    width:35px;
+    height:45px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:60px;
+    animation:blink 4s infinite;
+}
+.eye.left{left:45px;}
+.eye.right{right:45px;}
+
+@keyframes blink {
+    0%,92%,100%{transform:scaleY(1);}
+    95%{transform:scaleY(0.1);}
+}
+
+.nose {
+    width:20px;
+    height:15px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:110px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.bamboo {
+    width:16px;
+    height:90px;
+    background:#2e7d32;
+    border-radius:10px;
+    margin:auto;
+    animation:eat 1s infinite;
+}
+
+@keyframes eat {
+    50%{transform:rotate(10deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="message">
+        yayayayay 💕<br>
+        i love you so much janeman<br>
+        mwahhhh 😘
+    </div>
+
+    <div class="panda">
+        <div class="head">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="nose"></div>
+        </div>
+        <div class="bamboo"></div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Hearts */
+["💖","💕","💗","💘"].forEach(()=>{});
+for(let i=0;i<25;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent=["💖","💕","💗","💘"][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=16+Math.random()*20+"px";
+    h.style.animationDuration=5+Math.random()*5+"s";
+    document.body.appendChild(h);
+}
+
+/* Music */
+const music=document.getElementById("bgMusic");
+if(localStorage.getItem("music")==="on"){
+    music.volume=0.4;
+    music.play().catch(()=>{});
+}
+</script>
+
+</body>
+</html>
